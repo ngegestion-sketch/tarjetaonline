@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TarjetaOnline.netlify.app - Tarjetas Digitales Valencia</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:system-ui;background:linear-gradient(135deg,#ff0000,#000);color:white;min-height:100vh;}
+        .hero {text-align:center;padding:2rem 1rem;}
+        .hero h1 {font-size:clamp(2.5rem,10vw,5rem);margin-bottom:1rem;text-shadow:0 0 20px #ff0000;}
+        .hero p {font-size:1.3rem;max-width:500px;margin:0 auto 2rem;line-height:1.4;}
+        .cta {background:#ff0000;color:white;padding:1.2rem 3rem;font-size:1.3rem;border:none;border-radius:50px;cursor:pointer;box-shadow:0 10px 30px rgba(255,0,0,0.5);transition:all .3s;margin:1rem;}
+        .cta:hover {transform:translateY(-3px);box-shadow:0 15px 40px rgba(255,0,0,0.7);}
+        .stats {display:grid;gap:1rem;padding:2rem 1rem;max-width:800px;margin:0 auto;}
+        .stat {background:rgba(255,255,255,0.1);padding:1.5rem;border-radius:20px;text-align:center;}
+        .views {color:#ffd700;font-size:1.5rem;font-weight:bold;}
+        .contact {background:rgba(0,0,0,0.3);padding:1.5rem;border-radius:15px;margin:2rem 1rem;max-width:500px;margin-left:auto;margin-right:auto;}
+        .whatsapp {font-size:2rem;display:inline-block;background:#25D366;color:white;padding:1rem 1.5rem;border-radius:50px;text-decoration:none;margin:1rem 0;}
+        @media (min-width:600px){.stats{grid-template-columns:1fr 1fr;}}
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>🎯 TARJETAS DIGITALES</h1>
+        <h2>VALENCIA - VENEZUELA</h2>
+        <p><strong>✅ Mototaxi • Servicios • Negocios</strong><br>
+        ✅ WhatsApp directo • QR profesional<br>
+        ✅ Diseño moderno • Instalación fácil</p>
+        <button class="cta" onclick="crearTarjeta()">🚀 CREAR MI TARJETA GRATIS</button>
+        <button class="cta" onclick="pedirPersonalizada()">💎 TARJETA PREMIUM $5</button>
+    </section>
+    
+    <section class="stats">
+        <div class="stat">
+            <h3>📱 Mototaxi Valencia</h3>
+            <div class="views">2.2M vistas</div>
+            <p>Tu negocio siempre disponible</p>
+        </div>
+        <div class="stat">
+            <h3>💼 Servicios Pro</h3>
+            <div class="views">2.5M vistas</div>
+            <p>WhatsApp directo + QR</p>
+        </div>
+    </section>
+
+    <section class="contact">
+        <h3>📞 Contacto Directo</h3>
+        <p><strong>Valencia, Venezuela</strong></p>
+        <a href="https://wa.me/584227159158?text=Hola,%20quiero%20mi%20tarjeta%20digital" class="whatsapp">0422-7159158</a>
+        <p>¡Escríbeme ya! Respondo en 2 minutos</p>
+    </section>
+
+    <script>
+        function crearTarjeta() {
+            let nombre = prompt("👤 Tu nombre completo:");
+            let whatsapp = prompt("📱 Tu WhatsApp:");
+            let servicio = prompt("🔧 Tu servicio (ej: Mototaxi, Técnico, Peluquería):");
+            
+            let tarjeta = `✅ ${nombre}
+📞 ${whatsapp}
+🔧 ${servicio} - Valencia
+🌐 tarjetaonline.netlify.app
+            
+🚀 Comparte esta tarjeta por WhatsApp!`;
+            
+            navigator.clipboard.writeText(tarjeta);
+            alert("¡COPIADO AL PORTAPAPELES! 📋
+
+" + tarjeta + "
+
+✅ Envía por WhatsApp a tus clientes!");
+        }
+
+        function pedirPersonalizada() {
+            window.open("https://wa.me/584227159158?text=Hola!%20Quiero%20mi%20Tarjeta%20Premium%20personalizada%20%2410");
+        }
+    </script>
+</body>
+</html>
